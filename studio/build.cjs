@@ -35,16 +35,17 @@ fs.writeFileSync(
     manifest.map((_, i) => 'D' + i).join(',') +
     '][i]}))',
 )
-const js = require('esbuild').buildSync({
-  entryPoints: ['studio/studio.tsx'],
-  bundle: true,
-  write: false,
-  jsx: 'automatic',
-  define: { 'process.env.NODE_ENV': '"production"' },
+const bundle = (entry) =>
+  require('esbuild').buildSync({
+    entryPoints: [entry],
+    bundle: true,
+    write: false,
+    jsx: 'automatic',
+    define: { 'process.env.NODE_ENV': '"production"' },
 
-  alias: { '@wuyangfan/nova-ui': path.resolve('packages/ui/src/index.ts') },
-  minify: true,
-}).outputFiles[0].text
+    alias: { '@wuyangfan/nova-ui': path.resolve('packages/ui/src/index.ts') },
+    minify: true,
+  }).outputFiles[0].text
 const cfg = require('../packages/ui/tailwind.config.cjs')
 cfg.content = [
   './packages/ui/src/**/*.{tsx,ts}',
@@ -93,7 +94,7 @@ require('postcss')([require('tailwindcss')(cfg)])
   .then(({ css }) => {
     css +=
       '\n' +
-      ['base.css', 'forms.css', 'essentials.css', 'data.css', 'finish.css', 'docs.css']
+      ['base.css', 'forms.css', 'essentials.css', 'data.css', 'finish.css', 'docs.css', 'editor.css']
         .map((file) => read('studio/' + file))
         .join('\n')
     const out = 'docs/dist'
@@ -104,7 +105,8 @@ require('postcss')([require('tailwindcss')(cfg)])
       fs.writeFileSync(path.join(out, file), source)
       return base + file
     }
-    const script = asset('js', js)
+    const script = asset('js', bundle('studio/studio.tsx'))
+    const runner = asset('js', bundle('studio/runner.tsx'))
     const style = asset(
       'css',
       require('esbuild').transformSync(css, { loader: 'css', minify: true }).code,
@@ -112,7 +114,7 @@ require('postcss')([require('tailwindcss')(cfg)])
     function page(route, title) {
       const dir = path.join(out, route)
       fs.mkdirSync(dir, { recursive: true })
-      const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Nova UI</title><link rel="icon" href="${base}favicon.svg"><link rel="stylesheet" href="${style}"></head><body class="studio"><div id="root"></div><script defer src="${script}"></script></body></html>`
+      const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Nova UI</title><link rel="icon" href="${base}favicon.svg"><link rel="stylesheet" href="${style}"></head><body class="studio"><div id="root"></div><script defer src="${script}" data-runner="${runner}"></script></body></html>`
       fs.writeFileSync(path.join(dir, 'index.html'), html)
       if (route) fs.writeFileSync(dir + '.html', html)
     }

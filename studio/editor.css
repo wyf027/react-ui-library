@@ -1,0 +1,191 @@
+.dx-edit-action {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 6px 10px;
+  margin-right: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  color: var(--deep);
+  background: var(--tint);
+  white-space: nowrap;
+}
+.dx-edit-action:hover,
+.dx-edit-action[aria-pressed='true'] {
+  background: var(--deep);
+  color: white;
+}
+.dx-scene:has(.dx-live) {
+  display: block;
+  padding: 0;
+}
+.dx-stage {
+  position: relative;
+  background-color: #fdfbf6;
+  min-height: 245px;
+}
+.dx-live-frame {
+  display: block;
+  width: 100%;
+  height: 245px;
+  border: 0;
+}
+.dx-pending {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  inset: 0;
+}
+.dx-editbar {
+  display: flex;
+  align-items: center;
+  border-top: 1px dashed var(--line);
+  background: var(--plate);
+  padding: 8px 15px;
+  font-size: 12px;
+  gap: 12px;
+}
+.dx-editbar span {
+  margin-right: auto;
+  color: #25724f;
+}
+.dx-editbar span::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: currentColor;
+}
+.dx-editbar [data-error='true'] {
+  color: #ab331a;
+}
+.dx-editbar button {
+  padding: 5px 0;
+}
+.dx-editbar button:hover {
+  color: var(--deep);
+}
+.dx-diagnostic {
+  font: 13px/1.55 var(--mono);
+  padding: 12px 18px;
+  color: #942f1b;
+  background: #ffede6;
+  overflow-wrap: anywhere;
+}
+.dx-editarea {
+  position: relative;
+  height: clamp(245px, 38vh, 440px);
+  animation: none;
+}
+.dx-editarea:focus-within {
+  box-shadow: inset 0 0 0 2px #eb926b;
+}
+.dx-editarea pre,
+.dx-editarea textarea {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  padding: 16px 20px 32px;
+  margin: 0;
+  font: 13px/1.72 var(--mono);
+  font-variant-ligatures: none;
+  letter-spacing: normal;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  border: 0;
+  resize: none;
+}
+.dx-editarea pre {
+  pointer-events: none;
+  scrollbar-width: none;
+}
+.dx-editarea pre::-webkit-scrollbar {
+  display: none;
+}
+.dx-editarea code {
+  font: inherit;
+}
+.dx-editarea textarea {
+  outline: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: #fffefa;
+  -webkit-text-fill-color: transparent;
+}
+.dx-editarea textarea::selection {
+  background: #ffb78155;
+}
+@media (forced-colors: active) {
+  .dx-editarea pre {
+    visibility: hidden;
+  }
+  .dx-editarea textarea {
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+@media (max-width: 620px) {
+  .dx-bar {
+    height: auto;
+    min-height: 54px;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 10px 12px;
+  }
+  .dx-bar .dx-tools {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .dx-bar .dx-swatches {
+    gap: 6px;
+    padding-right: 7px;
+  }
+  .dx-bar {
+    position: relative;
+  }
+  .dx-bar .dx-tools {
+    width: 100%;
+  }
+  .dx-bar .dx-edit-action {
+    position: absolute;
+    right: 12px;
+    top: 7px;
+  }
+  .dx-bar .dx-swatches {
+    margin-right: auto;
+    border: 0;
+    gap: 13px;
+    padding-left: 4px;
+  }
+  .dx-bar .dx-swatches button {
+    width: 15px;
+    height: 15px;
+  }
+  .dx-edit-action {
+    padding: 6px 8px;
+    margin-right: 2px;
+    font-size: 11px;
+  }
+  .dx-editarea pre,
+  .dx-editarea textarea {
+    font-size: 12px;
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .dx-bar .dx-edit-action svg {
+    display: none;
+  }
+  .dx-editbar {
+    padding-inline: 10px;
+    gap: 8px;
+    font-size: 11px;
+  }
+}

@@ -12,8 +12,8 @@ const pages = [
 for (const relative of pages) {
   const html = fs.readFileSync('docs/dist/' + relative, 'utf8')
   assert.match(html, /class="studio"/, relative)
-  const assets = [...html.matchAll(/(?:href|src)="\/react-ui-library\/(sunrise-[\w.-]+)"/g)]
-  assert.equal(assets.length, 2, relative)
+  const assets = [...html.matchAll(/(?:href|src|data-runner)="\/react-ui-library\/(sunrise-[\w.-]+)"/g)]
+  assert.equal(assets.length, 3, relative)
   for (const [, asset] of assets) assert.ok(fs.statSync('docs/dist/' + asset).size > 1000, asset)
 }
 console.log('Verified', pages.length, 'Sunrise routes including legacy aliases.')
