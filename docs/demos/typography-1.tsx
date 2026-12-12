@@ -1,14 +1,28 @@
 import React from 'react'
-import { Paragraph, Space, Text, Title } from '@wuyangfan/nova-ui'
+import { Title, Text, Paragraph } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [n, setN] = React.useState(2)
   return (
-    <Space direction='vertical' size={8}>
-      <Title level={1}>一级标题</Title>
-      <Title level={2}>二级标题</Title>
-      <Title level={3}>三级标题</Title>
-      <Text>正文文本</Text>
-      <Paragraph>这是一个段落，用于展示较长的文本内容。Typography 组件提供了常用的文本排版能力。</Paragraph>
-    </Space>
+    <div className="sun-stack">
+      <label className="sun-control">
+        标题层级
+        <input
+          type="range"
+          min="1"
+          max="5"
+          value={n}
+          onChange={(e) => setN(+e.target.value)}
+        />
+        <output>{n}</output>
+      </label>
+      <div className="sun-type">
+        <Text>JAPAN　/　VOL. 01</Text>
+        <Title level={n as 1 | 2 | 3 | 4 | 5}>富士山的第一缕光</Title>
+        <Paragraph>
+          清晨六点，湖面还没有风。远处的雪顶先亮了起来，接着是岸边一排小小的屋顶。
+        </Paragraph>
+      </div>
+    </div>
   )
 }

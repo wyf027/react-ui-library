@@ -104,12 +104,28 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
         }}
       >
         <span className={val ? '' : 'text-slate-400'}>{val || placeholder}</span>
-        <span className="ml-auto text-slate-400">🕐</span>
+        <span className="ml-auto text-slate-400" aria-hidden="true">
+          ◷
+        </span>
       </div>
       {open ? (
         <div
           id={panelId}
           role="dialog"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              event.preventDefault()
+              closePanel()
+              wrapperRef.current?.querySelector<HTMLElement>('[role=combobox]')?.focus()
+            }
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+              event.preventDefault()
+              const b = event.target as HTMLElement
+              const next =
+                event.key === 'ArrowDown' ? b.nextElementSibling : b.previousElementSibling
+              if (next instanceof HTMLElement) next.focus()
+            }
+          }}
           aria-label="Time picker panel"
           className="absolute z-50 mt-1 flex rounded-md border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-800"
         >
@@ -150,6 +166,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
                   const h = selH ?? hours[0] ?? 0
                   update(formatTime(h, m))
                   closePanel()
+                  wrapperRef.current?.querySelector<HTMLElement>('[role=combobox]')?.focus()
                 }}
               >
                 {String(m).padStart(2, '0')}

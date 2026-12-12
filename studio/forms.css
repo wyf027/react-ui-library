@@ -1,0 +1,351 @@
+.studio .nv-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  width: min(100%, 328px);
+  margin-inline: auto;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.studio .nv-row,
+.studio .nv-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.studio .nv-example :is(output, small) {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.studio .nv-example :is(input, button, textarea, select) {
+  min-width: 0;
+  accent-color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.studio
+  .nv-example
+  :is(
+    select,
+    textarea,
+    input[type='date'],
+    input[role='combobox'],
+    [aria-haspopup='dialog'],
+    div:has(> input[role='spinbutton']),
+    div:has(> input.border-none)
+  ) {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 2px 3px #3e2c1608;
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.studio
+  .nv-example
+  :is(
+    select,
+    textarea,
+    input[type='date'],
+    input[role='combobox'],
+    [aria-haspopup='dialog'],
+    div:has(> input[role='spinbutton']),
+    div:has(> input.border-none)
+  ):focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+.studio .nv-example div:has(> input[aria-invalid='true']) {
+  border-color: #cc303f;
+}
+.studio .nv-example input.border-none:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.studio .nv-example div:has(> input[role='spinbutton']) {
+  background: var(--canvas);
+  padding: 4px;
+}
+.studio .nv-example div:has(> input[role='spinbutton']) button {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: calc(var(--radius) * 0.7);
+  border: 0;
+  height: 100%;
+  width: 30px;
+  box-shadow: 0 1px 3px #48320122;
+  font-size: 17px;
+}
+.studio .nv-example div:has(> input[role='spinbutton']) button:enabled:hover {
+  color: var(--accent);
+  background: var(--tint);
+}
+.studio .nv-example :is([role='listbox'], [role='dialog']) {
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 10px 32px #281b1020;
+  animation: nv-arrive 0.18s ease-out;
+  max-height: 190px;
+}
+.studio .nv-example [role='dialog'] > div {
+  height: 168px;
+  scrollbar-width: thin;
+}
+.studio .nv-example [role='option'],
+.studio .nv-example [role='dialog'] button {
+  border-radius: calc(var(--radius) * 0.65);
+}
+.studio .nv-example [role='option'][aria-selected='true'] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.studio .nv-example label:has(> input:is([type='checkbox'], [type='radio'])) {
+  display: flex;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.studio .nv-example label:has(> input:checked) {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--ink);
+}
+.studio .nv-example label:has(> input:checked) input {
+  animation: nv-pop 0.22s ease;
+}
+.studio .nv-example [role='switch'] {
+  border-radius: 999px;
+}
+.studio .nv-example [role='switch'][aria-checked='true'] {
+  background: var(--accent);
+}
+.studio .nv-example [role='switch'] > span:last-child {
+  border-radius: 50%;
+  background: white;
+  left: 2px;
+  right: auto;
+  box-shadow: 0 2px 4px #230d0233;
+  transition:
+    left 0.22s cubic-bezier(0.2, 0.95, 0.44, 1.15),
+    transform 0.14s;
+}
+.studio .nv-example [role='switch'][aria-checked='true'] > span:last-child {
+  left: calc(100% - 22px);
+}
+.studio .nv-example [role='switch']:active > span:last-child {
+  transform: scale(0.86);
+}
+.studio .nv-example input[type='date'] {
+  margin-top: 6px;
+}
+.studio .nv-example input[type='range'] {
+  height: 24px;
+  cursor: grab;
+}
+.studio .nv-example input[type='range']:active {
+  cursor: grabbing;
+}
+.studio .nv-example input[type='range']::-webkit-slider-thumb {
+  transition: transform 0.16s ease;
+}
+.studio .nv-example input[type='range']:active::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+.studio [data-demo='rate'] [role='radio'] {
+  font-size: 30px;
+  width: 37px;
+  color: var(--line);
+  transition:
+    transform 0.2s,
+    color 0.15s;
+}
+.studio [data-demo='rate'] [role='radio']:is([aria-checked='true'], :has(~ [aria-checked='true'])) {
+  color: var(--accent);
+}
+.studio [data-demo='rate'] [role='radio']:hover {
+  transform: translateY(-3px) scale(1.12);
+}
+.studio [data-demo='rate'] [role='radiogroup']:has(button:hover) button {
+  color: var(--line);
+}
+.studio
+  [data-demo='rate']
+  [role='radiogroup']:has(button:hover)
+  button:is(:hover, :has(~ button:hover)) {
+  color: var(--accent);
+}
+.studio .nv-example .nv-drop span {
+  padding: 30px 10px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  transition: background 0.16s;
+}
+.studio .nv-example .nv-drop:is([data-drag], :hover) span {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+}
+.studio .nv-example .nv-drop[data-drag] span {
+  pointer-events: none;
+}
+.studio .nv-example li {
+  overflow-wrap: anywhere;
+}
+.studio .nv-example [role='alert'] {
+  animation: nv-arrive 0.2s ease;
+}
+.studio .nv-calendar {
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: calc(var(--radius) + 5px);
+  color: var(--ink);
+  font-size: 14px;
+}
+.studio .nv-month {
+  margin-bottom: 14px;
+}
+.studio .nv-month strong {
+  margin-right: auto;
+}
+.studio .nv-month button {
+  background: var(--canvas);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font: 20px/1 Arial;
+}
+.studio .nv-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  place-items: center;
+  gap: 3px 0;
+  font-variant-numeric: tabular-nums;
+}
+.studio .nv-days span {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 28px;
+}
+.studio .nv-days button {
+  width: min(100%, 32px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: min(50%, calc(var(--radius) * 1.4));
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+.studio .nv-days button[aria-current] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.studio .nv-days button:hover,
+.studio .nv-month button:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.studio .nv-days button[aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+  animation: nv-pop 0.22s ease;
+}
+.studio [data-demo='transfer'] .nv-example .grid {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 6px;
+}
+.studio [data-demo='transfer'] .nv-example .grid > div:has(ul) {
+  border-radius: var(--radius);
+  background: var(--paper);
+  align-self: stretch;
+}
+.studio [data-demo='transfer'] .nv-example li button:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.studio [data-demo='transfer'] .nv-example li {
+  animation: nv-arrive 0.22s ease;
+}
+.studio [data-demo='cascader'] .nv-example select {
+  flex: 1 1 90px;
+  animation: nv-arrive 0.2s ease-out;
+}
+.studio [data-demo='tree-select'] .nv-example > div > div:first-child {
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: var(--radius);
+}
+.studio .nv-swatches {
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.studio .nv-swatches i {
+  flex: 1;
+  height: 52px;
+  transition: flex 0.22s;
+}
+.studio .nv-swatches i:hover {
+  flex: 1.8;
+}
+.studio [data-demo='segmented'] .nv-example [role='radiogroup'] {
+  background: var(--canvas);
+  border-radius: var(--radius);
+  border-color: var(--line);
+}
+.studio [data-demo='segmented'] [role='radio'] {
+  flex: 1;
+  border-radius: calc(var(--radius) * 0.72);
+}
+.studio [data-demo='segmented'] [role='radio'][aria-checked='true'] {
+  background: var(--paper);
+  color: var(--accent);
+  box-shadow: 0 2px 5px #371d001c;
+  animation: nv-pop 0.2s ease;
+}
+.studio .nv-example .nv-person {
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 30px;
+  padding: 5px 10px;
+  margin-right: 6px;
+}
+.studio .nv-example .nv-person:hover {
+  background: var(--accent);
+  color: white;
+}
+@keyframes nv-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes nv-pop {
+  from {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  to {
+    transform: none;
+  }
+}

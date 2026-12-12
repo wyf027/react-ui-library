@@ -390,7 +390,7 @@ export default defineConfig({
     bannerConfig: { showBanner: false },
     sidebarGroupModePath: ['/components'],
     prefersColor: { default: 'auto', switch: true },
-    theme: { token: { colorPrimary: '#2459ff' } },
+    theme: { token: { colorPrimary: '#cf3d19' } },
     footer: 'Nova UI · React + TypeScript + Tailwind CSS',
     editLink: 'https://github.com/wyf027/react-ui-library/edit/main/{filename}',
     showLineNum: true,

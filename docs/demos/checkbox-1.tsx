@@ -1,13 +1,19 @@
 import React from 'react'
-import { Checkbox, Space } from '@wuyangfan/nova-ui'
+import { Checkbox } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [done, set] = React.useState(['护照'])
   return (
-    <Space direction='vertical' size={8}>
-      <Checkbox label='选项 A' helperText='可选择多个选项' />
-      <Checkbox label='选项 B' defaultChecked />
-      <Checkbox label='必须同意' error='请先同意条款' />
-      <Checkbox label='禁用' disabled />
-    </Space>
+    <div className="nv-example">
+      <b>行前清单 · {done.length}/3</b>
+      {['护照', '旅行保险', '转换插头'].map((name) => (
+        <Checkbox
+          key={name}
+          label={name}
+          checked={done.includes(name)}
+          onChange={(checked) => set(checked ? [...done, name] : done.filter((x) => x !== name))}
+        />
+      ))}
+    </div>
   )
 }

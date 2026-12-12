@@ -1,11 +1,24 @@
 import React from 'react'
-import { BackTop, Text } from '@wuyangfan/nova-ui'
+import { BackTop } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Example() {
+  const ref = React.useRef<HTMLDivElement>(null)
   return (
-    <div className='relative min-h-24 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900'>
-      <Text>滚动超过阈值后显示回到顶部按钮。</Text>
-      <BackTop visibilityHeight={0} aria-label='回到页面顶部'>顶部</BackTop>
+    <div style={{ position: 'relative' }}>
+      <div ref={ref} className="nv-scroll" tabIndex={0}>
+        <div>向下滚动，试试回到顶部 ↓</div>
+        {Array.from({ length: 20 }, (_, i) => (
+          <div key={i}>行程记录　# {i + 1}</div>
+        ))}
+      </div>
+      <BackTop
+        className="!absolute"
+        visibilityHeight={36}
+        target={() => ref.current}
+        aria-label="回到顶部"
+      >
+        ↑
+      </BackTop>
     </div>
   )
 }

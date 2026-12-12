@@ -1,6 +1,7 @@
-import { forwardRef, type HTMLAttributes, useEffect, useId, useLayoutEffect, useRef } from 'react'
+import { forwardRef, type HTMLAttributes, useEffect, useId, useRef } from 'react'
 
 import { DialogHeader } from '../../../_internal/DialogHeader'
+import { useOverlayPresence } from '../useOverlayPresence'
 import { useEscapeKey } from '../../../../hooks/useEscapeKey'
 import { useLockBodyScroll } from '../../../../hooks/useLockBodyScroll'
 import { Portal } from '../../../../utils/portal'
@@ -39,10 +40,11 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const lastActiveElementRef = useRef<HTMLElement | null>(null)
 
+  const present = useOverlayPresence(open)
   useEscapeKey(() => onClose?.(), open)
   useLockBodyScroll(open)
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (!open) {
       return
     }
@@ -101,13 +103,20 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [open])
 
-  if (!open) {
+  if (!present) {
     return null
   }
 
   return (
     <Portal>
-      <div className="fixed inset-0 z-50 bg-black/40" onClick={onClose}>
+      <div
+        data-veil={placement}
+        data-out={!open}
+        aria-hidden={!open}
+        {...(!open ? { inert: '' } : {})}
+        className="fixed inset-0 z-50 bg-black/40"
+        onClick={open ? onClose : undefined}
+      >
         <aside
           ref={ref}
           role="dialog"

@@ -1,7 +1,7 @@
 @import '../../packages/ui/src/styles/index.css';
 
 [data-prefers-color='dark'] {
-  --nova-color-brand: #7ca0ff;
+  --nova-color-brand: #ff906d;
   --nova-color-text: #f1f5f9;
   --nova-color-muted: #cbd5e1;
   --nova-color-border: #334155;

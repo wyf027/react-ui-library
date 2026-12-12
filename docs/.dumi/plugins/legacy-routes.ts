@@ -12,6 +12,18 @@ export default function legacyRoutes(api: IApi) {
           continue
         }
         if (route.file?.endsWith('.md')) {
+          // Keep dumi's editable demo view available beside the studio.
+          if (route.absPath.startsWith('/components/')) {
+            const editorId = route.id + '-editor'
+            const editorPath = route.absPath.replace('/components/', '/editor/')
+            routes[editorId] = {
+              id: editorId,
+              parentId: route.parentId,
+              path: editorPath.slice(1),
+              absPath: editorPath,
+              file: path.join(api.cwd, '.dumi/LegacyRedirect.tsx'),
+            }
+          }
           const id = `${route.id}-legacy-html`
           const legacyPath = route.absPath === '/' ? '/index.html' : `${route.absPath}.html`
           routes[id] = {

@@ -40,4 +40,15 @@ describe('Mentions', () => {
 
     expect(onChange).toHaveBeenLastCalledWith('@a')
   })
+
+  it('inserts the option value at the caret and keeps following text', async () => {
+    const user = userEvent.setup()
+    render(
+      <Mentions defaultValue="Hi @al tomorrow" options={[{ label: 'Alice', value: 'alice' }]} />,
+    )
+    const area = screen.getByRole('textbox') as HTMLTextAreaElement
+    area.setSelectionRange(6, 7)
+    await user.click(screen.getByRole('button', { name: '@Alice' }))
+    expect(area).toHaveValue('Hi @alice tomorrow')
+  })
 })

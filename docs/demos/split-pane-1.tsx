@@ -1,34 +1,26 @@
 import React from 'react'
 import { SplitPane } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [n, setN] = React.useState(38)
   return (
-    <SplitPane
-      ratio='1fr 2fr'
-      left={
-        <div
-          style={{
-            background: 'var(--nova-color-bg)',
-            padding: '12px',
-            border: '1px solid var(--nova-color-border)',
-            borderRadius: 8,
-          }}
-        >
-          左侧面板
-        </div>
-      }
-      right={
-        <div
-          style={{
-            background: 'var(--nova-color-bg)',
-            padding: '12px',
-            border: '1px solid var(--nova-color-border)',
-            borderRadius: 8,
-          }}
-        >
-          右侧面板
-        </div>
-      }
-    />
+    <div className="sun-stack">
+      <label className="sun-control">
+        左栏占比 %
+        <input
+          type="range"
+          min="25"
+          max="75"
+          value={n}
+          onChange={(e) => setN(+e.target.value)}
+        />
+        <output>{n}</output>
+      </label>
+      <SplitPane
+        ratio={n + 'fr ' + (100 - n) + 'fr'}
+        left={<div className="sun-tile">SHA</div>}
+        right={<div className="sun-tile">HND</div>}
+      />
+    </div>
   )
 }

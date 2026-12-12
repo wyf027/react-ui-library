@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -61,5 +61,20 @@ describe('Upload', () => {
     expect(screen.getByRole('list', { name: 'Uploaded files' })).toBeInTheDocument()
     expect(screen.getByText('first.pdf')).toBeInTheDocument()
     expect(screen.getByText('second.pdf')).toBeInTheDocument()
+  })
+
+  it('accepts drops once and respects multiple and disabled', () => {
+    const onChange = vi.fn()
+    const files = [new File(['a'], 'a.txt'), new File(['b'], 'b.txt')]
+    const { rerender } = render(<Upload triggerText="Drop" onChange={onChange} />)
+    const drop = () => fireEvent.drop(screen.getByText('Drop'), { dataTransfer: { files } })
+    drop()
+    expect(onChange.mock.calls[0][0]).toHaveLength(1)
+    rerender(<Upload multiple triggerText="Drop" onChange={onChange} />)
+    drop()
+    expect(onChange.mock.calls[1][0]).toHaveLength(2)
+    rerender(<Upload disabled triggerText="Drop" onChange={onChange} />)
+    drop()
+    expect(onChange).toHaveBeenCalledTimes(2)
   })
 })

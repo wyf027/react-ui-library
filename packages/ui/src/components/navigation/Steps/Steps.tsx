@@ -40,7 +40,7 @@ export const Steps = forwardRef<HTMLOListElement, StepsProps>(function Steps(
                 isDone || isActive ? 'bg-brand-500' : 'bg-slate-300 dark:bg-slate-700',
               )}
             >
-              {index + 1}
+              {isDone ? '✓' : index + 1}
             </div>
             <div className="min-w-0">
               <span className="sr-only">{statusText}: </span>

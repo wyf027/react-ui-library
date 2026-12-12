@@ -7,3 +7,4 @@ packages/ui/coverage
 docs/dist
 docs/.dumi/tmp
 docs/.dumi/tmp-production
+studio/.generated/

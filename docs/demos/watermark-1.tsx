@@ -1,10 +1,16 @@
 import React from 'react'
-import { Card, Watermark } from '@wuyangfan/nova-ui'
+import { Watermark, Button } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [open, set] = React.useState(false)
   return (
-    <Watermark content='INTERNAL'>
-      <Card title='受保护内容'>此面板带有水印。</Card>
-    </Watermark>
+    <div className="sun-stack">
+      <Watermark content={open ? 'NOVA AIR' : 'DRAFT'}>
+        <div style={{ padding: 24, minHeight: 136 }}>NV 074　/　行程单</div>
+      </Watermark>
+      <Button variant="outline" onClick={() => set(!open)}>
+        切换水印
+      </Button>
+    </div>
   )
 }

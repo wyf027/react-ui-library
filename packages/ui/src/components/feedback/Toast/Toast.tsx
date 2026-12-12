@@ -47,7 +47,7 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   return (
     <div
       ref={ref}
-      role={toastRole}
+      role={toastRole} data-note={status} data-snack=""
       aria-live={toastAriaLive}
       className={cn(
         'fixed bottom-4 right-4 z-50 min-w-64 rounded-lg border px-4 py-3 text-sm shadow-lg',

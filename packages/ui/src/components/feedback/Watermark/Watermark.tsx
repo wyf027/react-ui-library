@@ -15,7 +15,7 @@ export const Watermark = forwardRef<HTMLDivElement, WatermarkProps>(function Wat
       ref={ref}
       className={cn('relative overflow-hidden', className)}
       style={{
-        backgroundImage: `repeating-linear-gradient(45deg, rgba(148,163,184,0.15) 0, rgba(148,163,184,0.15) 1px, transparent 1px, transparent 24px)`,
+        backgroundImage: `repeating-linear-gradient(45deg, color-mix(in srgb,var(--accent, #d63c14) 8%,transparent) 0, color-mix(in srgb,var(--accent, #d63c14) 8%,transparent) 1px, transparent 1px, transparent 24px)`,
         ...style,
       }}
       {...props}
@@ -29,7 +29,7 @@ export const Watermark = forwardRef<HTMLDivElement, WatermarkProps>(function Wat
           placeItems: 'center',
           fontSize: '2rem',
           fontWeight: 700,
-          color: 'rgba(100,116,139,0.12)',
+          color: 'color-mix(in srgb,var(--ink, #25211c) 13%,transparent)',
           pointerEvents: 'none',
           userSelect: 'none',
         }}

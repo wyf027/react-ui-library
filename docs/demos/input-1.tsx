@@ -1,14 +1,19 @@
 import React from 'react'
-import { Input, Space } from '@wuyangfan/nova-ui'
+import { Input } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [v, set] = React.useState('濑户内海的冬日')
   return (
-    <Space direction='vertical' size={8}>
-      <Input label='用户名' placeholder='请输入用户名' helperText='用于登录和展示' />
-      <Input label='密码' type='password' placeholder='请输入密码' />
-      <Input placeholder='带前缀' prefix='🔍' aria-label='搜索' />
-      <Input label='邮箱' error='请输入有效邮箱地址' />
-      <Input placeholder='禁用状态' disabled aria-label='禁用输入框' />
-    </Space>
+    <div className="nv-example">
+      <Input
+        label="旅行手记"
+        placeholder="给旅程取个名字"
+        value={v}
+        onValueChange={set}
+        maxLength={24}
+        suffix={<small>{v.length}/24</small>}
+      />
+      <Input label="航班号" prefix="NV" placeholder="074" helperText="输入三位航班编号" />
+    </div>
   )
 }

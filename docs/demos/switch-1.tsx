@@ -1,13 +1,21 @@
 import React from 'react'
 import { Switch } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
   return (
-    <div className='flex flex-wrap items-center gap-4 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900'>
-      <Switch aria-label='接收通知' />
-      <Switch aria-label='自动同步' defaultChecked />
-      <Switch aria-label='计费周期' checkedChildren='年' unCheckedChildren='月' />
-      <Switch aria-label='禁用开关' disabled />
+    <div className="nv-example">
+      <div className="nv-row">
+        登机提醒
+        <Switch aria-label="登机提醒" defaultChecked />
+      </div>
+      <div className="nv-row">
+        同步到日历
+        <Switch aria-label="同步到日历" />
+      </div>
+      <div className="nv-row">
+        飞行模式
+        <Switch aria-label="飞行模式" checkedChildren="开" unCheckedChildren="关" />
+      </div>
     </div>
   )
 }

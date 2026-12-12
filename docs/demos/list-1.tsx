@@ -1,19 +1,29 @@
 import React from 'react'
-import { List } from '@wuyangfan/nova-ui'
+import { List, Avatar, Button } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Example() {
+  const [ids, set] = React.useState<number[]>([0])
   return (
-    <div className='space-y-4'>
-      <List
-        header='用户列表'
-        dataSource={[
-          { key: '1', title: 'Alice', description: '管理员', content: null },
-          { key: '2', title: 'Bob', description: '编辑者', content: null },
-          { key: '3', title: 'Charlie', description: '访客', content: null },
-        ]}
-        footer='共 3 人'
-      />
-      <List header='加载中' loading aria-label='用户列表加载状态' />
-    </div>
+    <List
+      bordered
+      header="同行旅客"
+      dataSource={['林秋', '唐遥', '陆晓'].map((name, i) => ({
+        key: i,
+        title: name,
+        description: ['上海虹桥', '东京羽田', '大阪关西'][i],
+        avatar: <Avatar name={name} className={['nv-moss', 'nv-pine', ''][i]} />,
+        content: null,
+        extra: (
+          <Button
+            size="sm"
+            variant={ids.includes(i) ? 'ghost' : 'outline'}
+            aria-pressed={ids.includes(i)}
+            onClick={() => set(ids.includes(i) ? ids.filter((n) => n !== i) : [...ids, i])}
+          >
+            {ids.includes(i) ? '已关注' : '关注'}
+          </Button>
+        ),
+      }))}
+    />
   )
 }

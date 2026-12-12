@@ -1,15 +1,19 @@
 import React from 'react'
-import { Tag } from '@wuyangfan/nova-ui'
+import { Tag, Button } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Example() {
+  const [k, set] = React.useState(0)
   return (
-    <div className='flex flex-wrap gap-2'>
-      <Tag>默认</Tag>
-      <Tag color='success'>成功</Tag>
-      <Tag color='warning'>警告</Tag>
-      <Tag color='danger'>错误</Tag>
-      <Tag closable closeAriaLabel='关闭标签'>可关闭</Tag>
-      <Tag closable closeIcon='移除' closeAriaLabel='移除标签'>自定义关闭</Tag>
+    <div className="nv-stack">
+      <Tag color="success">已出发</Tag>
+      <Tag color="warning">候补中</Tag>
+      <Tag color="danger">已取消</Tag>
+      <Tag key={k} closable closeAriaLabel="移除靠窗">
+        靠窗
+      </Tag>
+      <Button size="sm" variant="ghost" onClick={() => set(k + 1)}>
+        重置
+      </Button>
     </div>
   )
 }

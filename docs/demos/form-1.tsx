@@ -1,26 +1,29 @@
 import React from 'react'
 import { Button, Form, FormItem, Input } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [ok, set] = React.useState(false)
   return (
-    <Form
-      initialValues={{ username: '', password: '' }}
-      onSubmit={(values) => alert(JSON.stringify(values))}
-    >
-      <FormItem name='username' label='用户名' rules={[{ required: true, message: '请输入用户名' }]}>
-        <Input placeholder='请输入用户名' />
-      </FormItem>
-      <FormItem
-        name='password'
-        label='密码'
-        rules={[
-          { required: true, message: '请输入密码' },
-          { minLength: 6, message: '至少6个字符' },
-        ]}
+    <div className="nv-example">
+      <Form
+        onChange={() => set(false)}
+        initialValues={{ name: '', city: '' }}
+        onSubmit={() => set(true)}
       >
-        <Input type='password' placeholder='请输入密码' />
-      </FormItem>
-      <Button type='submit'>提交</Button>
-    </Form>
+        <FormItem
+          name="name"
+          label="旅客姓名"
+          rules={[{ required: true, message: '请填写旅客姓名' }]}
+        >
+          <Input placeholder="林晓" />
+        </FormItem>
+        <FormItem name="city" label="目的地" rules={[{ required: true, message: '请填写目的地' }]}>
+          <Input placeholder="东京" />
+        </FormItem>
+        <Button type="submit" block>
+          {ok ? '已保存示例行程 ✓' : '保存行程'}
+        </Button>
+      </Form>
+    </div>
   )
 }

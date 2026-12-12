@@ -22,13 +22,15 @@ describe('Result', () => {
   it('hides the built-in status icon from assistive technology by default', () => {
     render(<Result status="success" title="Saved" />)
 
-    expect(screen.getByText('✅')).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.getByText('✓')).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
 
   it('allows consumers to expose the status icon when it carries meaning', () => {
     render(<Result status="warning" title="Review required" iconAriaHidden={false} />)
 
-    expect(screen.getByText('⚠️')).toHaveAttribute('aria-hidden', 'false')
+    expect(screen.getByText('!')).toHaveAttribute('aria-hidden', 'false')
+    expect(screen.getByRole('img', { name: 'warning' })).toHaveAttribute('data-state', 'warning')
   })
 
   it('renders extra actions', () => {

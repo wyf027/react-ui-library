@@ -1,12 +1,15 @@
 import React from 'react'
-import { Divider, Space, Text } from '@wuyangfan/nova-ui'
+import { Divider, Button } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [on, set] = React.useState(false)
   return (
-    <Space direction='vertical' size={8}>
-      <Text>上方内容</Text>
-      <Divider />
-      <Text>下方内容</Text>
-    </Space>
+    <div className="sun-stack">
+      <strong>上海虹桥　→　东京羽田</strong>
+      <Divider variant={on ? 'solid' : 'dashed'}>NV 074</Divider>
+      <Button size="sm" variant="ghost" onClick={() => set(!on)}>
+        切换为{on ? '票根虚线' : '实线'}
+      </Button>
+    </div>
   )
 }

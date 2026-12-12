@@ -1,0 +1,324 @@
+.nv-wrap .nv-board .nv-book {
+  max-width: none;
+}
+.nv-board .nv-month strong {
+  font-size: 16px;
+}
+.nv-board .nv-book > div:has([role='switch']) {
+  justify-content: space-between;
+}
+.nv-board .nv-book > div > div:has(input) {
+  flex: none;
+}
+.nv-inner .sun-stack > .inline-flex,
+.nv-inner .sun-stack > .flex {
+  flex-wrap: wrap;
+}
+@media (max-width: 1210px) {
+  .nv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nv-wrap {
+    width: 94%;
+  }
+  .nv-board {
+    gap: 12px;
+  }
+  .nv-settings {
+    padding: 15px;
+  }
+  .nv-flight {
+    font-size: 26px;
+  }
+  .nv-ticket canvas {
+    height: 168px;
+  }
+  .nv-options {
+    gap: 9px;
+  }
+  .nv-options button {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (max-width: 1000px) {
+  .departure {
+    grid-template-columns: 1fr;
+    max-width: 690px;
+    margin: auto;
+    gap: 26px;
+    padding: 40px 0;
+  }
+  .nv-intro {
+    text-align: center;
+  }
+  .nv-intro small,
+  .nv-links {
+    justify-content: center;
+  }
+  .nv-intro p,
+  .nv-copy {
+    margin: 20px auto;
+  }
+  .nv-ticket canvas {
+    height: 188px;
+  }
+}
+@media (max-width: 800px) {
+  .nv-grid {
+    grid-template-columns: 1fr;
+  }
+  .nv-wrap {
+    width: 91%;
+  }
+  .nv-header nav {
+    display: none;
+  }
+  .nv-grid .nv-inner {
+    max-width: 550px;
+  }
+  .nv-filter {
+    gap: 4px;
+  }
+  .nv-filter button {
+    padding: 7px 13px;
+  }
+  .nv-focus .nv-demo {
+    min-height: 320px;
+  }
+}
+@media (max-width: 640px) {
+  .nv-header {
+    height: 64px;
+  }
+  .nv-brand {
+    font-size: 21px;
+    gap: 7px;
+  }
+  .nv-brand svg {
+    width: 28px;
+  }
+  .nv-tools kbd,
+  .nv-title kbd,
+  .nv-copy,
+  .nv-detail-nav span {
+    display: none;
+  }
+  .nv-tools {
+    font-size: 12px;
+    gap: 19px;
+  }
+  .nv-intro h1 {
+    font-size: clamp(62px, 19vw, 85px);
+    margin: 16px 0 10px;
+  }
+  .nv-intro h2 {
+    font-size: 23px;
+  }
+  .nv-intro p {
+    font-size: 14px;
+    margin: 12px auto 18px;
+  }
+  .nv-links > * {
+    font-size: 14px;
+    height: 44px;
+    gap: 8px;
+    padding: 0 16px;
+  }
+  .departure {
+    padding-top: 30px;
+  }
+  .nv-board {
+    grid-template-columns: 1fr;
+    max-width: 390px;
+    width: 100%;
+    margin: auto;
+  }
+  .nv-pair {
+    gap: 12px;
+  }
+  .nv-pair:last-child {
+    padding-top: 0;
+  }
+  .nv-ticket canvas {
+    height: 154px;
+  }
+  .nv-stub {
+    font-size: 13px;
+  }
+  .nv-stub i {
+    width: 19%;
+  }
+  .nv-title h2 {
+    font-size: 23px;
+  }
+  .nv-title label {
+    width: 48%;
+    padding: 9px;
+  }
+  .nv-title input {
+    font-size: 13px;
+  }
+  .nv-filter {
+    padding: 13px 0 17px;
+  }
+  .nv-gallery {
+    padding-top: 22px;
+  }
+  .nv-demo {
+    padding: 20px 14px;
+    min-height: 228px;
+  }
+  .nv-note {
+    font-size: 12px;
+    max-width: 96%;
+    white-space: normal;
+  }
+  .nv-cap {
+    margin: 0 12px;
+  }
+  .nv-cap > button {
+    font-size: 15px;
+  }
+  .nv-cap span {
+    font-size: 11px;
+  }
+  .nv-cap > div button {
+    padding: 6px;
+  }
+  .nv-code pre {
+    height: 240px;
+  }
+  .nv-mono {
+    font-size: 10px;
+  }
+  .nv-options button {
+    width: 24px;
+    height: 24px;
+  }
+  .nv-settings {
+    padding: 18px;
+  }
+}
+@media (max-width: 365px) {
+  .nv-demo {
+    padding: 18px 9px;
+  }
+  .nv-cap span {
+    display: none;
+  }
+  .nv-options button {
+    width: 21px;
+    height: 21px;
+  }
+  .nv-stub {
+    padding: 12px;
+  }
+  .nv-links > * {
+    padding: 0 11px;
+  }
+}
+.still *,
+.still *:before,
+.still *:after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-demo='tabs'] [role='tablist'] {
+  position: relative;
+  isolation: isolate;
+  gap: 4px;
+}
+[data-demo='tabs'] [role='tablist']::before {
+  content: '';
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 16px) / 3);
+  background: var(--paper);
+  box-shadow: 0 2px 5px #391e111c;
+  border-radius: calc(var(--radius) * 0.75);
+  transition: transform 0.23s cubic-bezier(0.2, 0.7, 0.25, 1);
+  z-index: -1;
+}
+[data-demo='tabs'] [role='tablist']:has(:nth-child(2)[aria-selected='true'])::before {
+  transform: translateX(calc(100% + 4px));
+}
+[data-demo='tabs'] [role='tablist']:has(:nth-child(3)[aria-selected='true'])::before {
+  transform: translateX(calc(200% + 8px));
+}
+[data-demo='tabs'] [role='tab'][aria-selected='true'] {
+  background: transparent;
+  box-shadow: none;
+}
+.nv-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.22s var(--ease),
+    opacity 0.17s;
+}
+.nv-fold > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.nv-fold[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+[data-demo='collapse'] .nv-fold [role='region'] {
+  animation: none;
+}
+[data-veil][data-out='true'] {
+  animation: sun-appear 0.16s ease-in reverse both;
+  pointer-events: none;
+}
+[data-veil][data-out='true'] > [role='dialog'] {
+  animation: sun-slide 0.16s ease-in reverse both;
+}
+.nv-filter button:focus-visible {
+  outline-offset: -2px;
+}
+.nv-settings input[type='range'],
+.nv-example input[type='range'],
+.sun-control input[type='range'] {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 24px;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 10px;
+  background: linear-gradient(to right, var(--accent) var(--fill, 50%), #e8e4da var(--fill, 50%));
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 4px solid var(--accent);
+  box-shadow: 0 1px 3px #32180520;
+}
+.nv-demo [role='switch'] span {
+  transition: transform 0.18s var(--ease);
+}
+.nv-focus .nv-cap {
+  padding: 20px 0;
+}
+.nv-focus .nv-cap strong {
+  font-size: 23px;
+}

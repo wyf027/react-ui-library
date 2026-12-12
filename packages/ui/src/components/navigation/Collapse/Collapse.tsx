@@ -60,16 +60,25 @@ export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(function Colla
               {item.title}
               <span aria-hidden="true">{open ? '−' : '+'}</span>
             </button>
-            {open ? (
-              <div
-                id={panelId}
-                role="region"
-                aria-labelledby={buttonId}
-                className="bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:bg-slate-900/40 dark:text-slate-300"
-              >
-                {item.content}
+            {/* CSS animates the grid while inert keeps closing content out of the tab order. */}
+            <div
+              className="nv-fold"
+              hidden={!open}
+              aria-hidden={!open}
+              data-open={open}
+              {...(!open && { inert: '' })}
+            >
+              <div>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className="bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:bg-slate-900/40 dark:text-slate-300"
+                >
+                  {item.content}
+                </div>
               </div>
-            ) : null}
+            </div>
           </div>
         )
       })}

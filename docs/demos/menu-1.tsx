@@ -1,12 +1,11 @@
 import React from 'react'
 import { Menu } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Example() {
   return (
-    <Menu mode='horizontal' items={[
-      { key: 'home', label: '首页' },
-      { key: 'docs', label: '文档' },
-      { key: 'about', label: '关于' },
-    ]} />
+    <Menu
+      mode="horizontal"
+      items={['探索', '行程', '收藏', '设置'].map((key) => ({ label: key, key }))}
+    />
   )
 }

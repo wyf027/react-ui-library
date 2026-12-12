@@ -1,18 +1,26 @@
 import React from 'react'
-import { Alert } from '@wuyangfan/nova-ui'
+import { Alert, Button } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [n, show] = React.useState(0)
   return (
-    <div className='flex flex-col gap-2'>
-      <Alert type='info' message='提示信息' description='这是一条信息提示。' />
-      <Alert type='success' message='操作成功' closable />
-      <Alert type='warning' message='警告信息' showIcon />
+    <div className="sun-stack">
       <Alert
-        type='error'
-        message='错误信息'
-        description='请检查后重试。'
+        type="success"
+        message="预订成功"
+        description="登机牌已存至票夹。"
         closable
+        key={n}
       />
+      <Alert
+        type="warning"
+        message="登机口已变更为 A12"
+        closable
+        key={n + 'warn'}
+      />
+      <Button variant="ghost" size="sm" onClick={() => show(n + 1)}>
+        重新展示
+      </Button>
     </div>
   )
 }

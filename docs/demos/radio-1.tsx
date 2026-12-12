@@ -1,14 +1,14 @@
 import React from 'react'
-import { Radio, Space } from '@wuyangfan/nova-ui'
+import { Radio } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const id = React.useId()
   return (
-    <Space direction='vertical' size={8}>
-      <Space>
-        <Radio name='lang' label='中文' value='zh' />
-        <Radio name='lang' label='English' value='en' helperText='用于界面语言' />
-      </Space>
-      <Radio name='plan' label='请选择套餐' value='required' error='请选择一个套餐' />
-    </Space>
+    <div className="nv-example">
+      <b>餐食偏好</b>
+      {['日式定食', '素食简餐', '无需餐食'].map((name, i) => (
+        <Radio name={id} key={name} value={name} label={name} defaultChecked={i === 0} />
+      ))}
+    </div>
   )
 }

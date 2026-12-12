@@ -1,17 +1,28 @@
 import React from 'react'
 import { Tree } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Example() {
   return (
     <Tree
-      aria-label='Project files'
+      aria-label="旅行相册"
+      defaultExpandedKeys={['jp', 'tokyo']}
       data={[
-        { key: 'root', title: 'src', children: [
-          { key: 'cmp', title: 'components' },
-          { key: 'util', title: 'utils' },
-        ]},
+        {
+          key: 'jp',
+          title: '日本',
+          children: [
+            {
+              key: 'tokyo',
+              title: '东京',
+              children: [
+                { key: 'a', title: '浅草寺' },
+                { key: 'b', title: '新宿御苑' },
+              ],
+            },
+            { key: 'kyoto', title: '京都', children: [{ key: 'c', title: '鸭川' }] },
+          ],
+        },
       ]}
-      defaultExpandedKeys={['root']}
     />
   )
 }

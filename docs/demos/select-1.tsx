@@ -1,27 +1,26 @@
 import React from 'react'
-import { Select, Space } from '@wuyangfan/nova-ui'
+import { Select } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
   return (
-    <Space direction='vertical' size={8}>
+    <div className="nv-example">
       <Select
-        label='角色'
-        helperText='请选择当前用户的权限角色'
+        label="舱位"
+        defaultValue="economy"
         options={[
-          { label: 'Admin', value: 'admin' },
-          { label: 'Editor', value: 'editor' },
-          { label: 'Viewer', value: 'viewer' },
+          { label: '经济舱', value: 'economy' },
+          { label: '商务舱', value: 'business' },
+          { label: '头等舱 · 已售罄', value: 'first', disabled: true },
         ]}
       />
       <Select
-        label='状态'
-        error='请选择状态'
-        placeholder='请选择状态'
+        label="座位偏好"
+        placeholder="不限"
         options={[
-          { label: '启用', value: 'enabled' },
-          { label: '停用', value: 'disabled' },
+          { label: '靠窗', value: 'window' },
+          { label: '靠过道', value: 'aisle' },
         ]}
       />
-    </Space>
+    </div>
   )
 }

@@ -1,12 +1,19 @@
 import React from 'react'
 import { Tabs } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Example() {
   return (
-    <Tabs items={[
-      { key: 'tab1', label: '标签 1', content: '内容 1' },
-      { key: 'tab2', label: '标签 2', content: '内容 2' },
-      { key: 'tab3', label: '标签 3', content: '内容 3' },
-    ]} />
+    <Tabs
+      items={['出发', '抵达', '行李'].map((label, i) => ({
+        key: String(i),
+        label,
+        content: (
+          <div className="nv-tab-page">
+            <b>{['上海虹桥 · T1', '东京羽田 · T3', '托运行李'][i]}</b>
+            <span>{['08:30 起飞', '12:25 抵达', '每人 23 kg'][i]}</span>
+          </div>
+        ),
+      }))}
+    />
   )
 }

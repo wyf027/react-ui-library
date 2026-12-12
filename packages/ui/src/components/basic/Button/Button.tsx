@@ -109,6 +109,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     iconPosition = 'start',
     disabled,
     children,
+    ...nativeProps
   } = props
 
   const rootClass = useButtonClassName({ size, variant, color, shape, block, className })
@@ -119,7 +120,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
   const endSlot = loading ? null : showIconEnd ? icon : null
 
   if (isLinkProps(props)) {
-    const { href, onClick, rel, target, ...rest } = props
+    const { href, onClick, rel, target, ...rest } = nativeProps as AnchorHTMLAttributes<HTMLAnchorElement>
     const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
       if (isDisabled) {
         e.preventDefault()
@@ -132,6 +133,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
 
     return (
       <a
+        {...rest}
         ref={ref as Ref<HTMLAnchorElement>}
         className={cn(
           rootClass,
@@ -139,17 +141,17 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
           !isDisabled && 'cursor-pointer',
         )}
         href={isDisabled ? undefined : href}
-        aria-busy={loading || undefined}
-        aria-disabled={isDisabled || undefined}
-        tabIndex={isDisabled ? -1 : undefined}
+        aria-busy={loading || rest['aria-busy']}
+        aria-disabled={isDisabled || rest['aria-disabled']}
+        tabIndex={isDisabled ? -1 : rest.tabIndex}
         rel={computedRel}
         target={target}
         data-nova-button="true"
+        data-shape={shape}
         data-variant={variant}
         data-size={size}
         data-color={color}
         onClick={handleClick}
-        {...rest}
       >
         {iconPosition === 'end' ? (
           <>
@@ -167,20 +169,21 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     )
   }
 
-  const { type = 'button', ...rest } = props
+  const { type = 'button', ...rest } = nativeProps as ButtonHTMLAttributes<HTMLButtonElement>
 
   return (
     <button
+      {...rest}
       ref={ref as Ref<HTMLButtonElement>}
       type={type}
       className={cn(rootClass, 'disabled:cursor-not-allowed disabled:opacity-60')}
       disabled={isDisabled}
-      aria-busy={loading || undefined}
+      aria-busy={loading || rest['aria-busy']}
       data-nova-button="true"
+        data-shape={shape}
       data-variant={variant}
       data-size={size}
       data-color={color}
-      {...rest}
     >
       {iconPosition === 'end' ? (
         <>

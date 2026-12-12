@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useRef } from 'react'
 
 import { Portal } from '../../../../utils/portal'
+import { useOverlayPresence } from '../useOverlayPresence'
 import { useEscapeKey } from '../../../../hooks/useEscapeKey'
 import { useClickOutside } from '../../../../hooks/useClickOutside'
 import { useLockBodyScroll } from '../../../../hooks/useLockBodyScroll'
@@ -24,6 +25,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
   const panelRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const lastActiveElementRef = useRef<HTMLElement | null>(null)
+  const present = useOverlayPresence(open)
   useEscapeKey(() => onClose?.(), open)
   useClickOutside(panelRef, () => onClose?.(), open)
   useLockBodyScroll(open)
@@ -79,13 +81,14 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [open])
 
-  if (!open) {
+  if (!present) {
     return null
   }
 
   return (
     <Portal>
       <ModalDialog
+        open={open}
         panelRef={panelRef}
         closeButtonRef={closeButtonRef}
         title={title}

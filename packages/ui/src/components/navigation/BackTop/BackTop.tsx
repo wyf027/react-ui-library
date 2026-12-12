@@ -15,7 +15,8 @@ const isWindowTarget = (target: BackTopTarget): target is Window =>
 const getScrollTop = (target: BackTopTarget) => (isWindowTarget(target) ? target.scrollY : target.scrollTop)
 
 const scrollToTop = (target: BackTopTarget) => {
-  target.scrollTo({ top: 0, behavior: 'smooth' })
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  target.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' })
 }
 
 export const BackTop = forwardRef<HTMLButtonElement, BackTopProps>(function BackTop(

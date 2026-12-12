@@ -1,12 +1,24 @@
 import React from 'react'
-import { Breadcrumb } from '@wuyangfan/nova-ui'
+import { Breadcrumb, Button } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Example() {
+  const [n, set] = React.useState(3)
   return (
-    <Breadcrumb items={[
-      { key: '1', label: '首页' },
-      { key: '2', label: '组件库' },
-      { key: '3', label: 'Breadcrumb' },
-    ]} />
+    <div className="nv-stack">
+      <Breadcrumb
+        items={['亚洲', '日本', '东京']
+          .slice(0, n)
+          .map((label, i) => ({
+            key: label,
+            label,
+            onClick: i + 1 < n ? () => set(i + 1) : undefined,
+          }))}
+      />
+      {n < 3 && (
+        <Button size="sm" variant="ghost" onClick={() => set(3)}>
+          返回东京
+        </Button>
+      )}
+    </div>
   )
 }
