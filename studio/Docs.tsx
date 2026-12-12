@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useState, useRef, useMemo } from 'react'
+import LiveEditor from './LiveEditor'
 import catalog from './.generated/catalog'
 import { draw } from './landscape'
 import Prism from 'prismjs'
@@ -26,6 +27,7 @@ const icons = {
   search: 'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6',
   copy: 'M9 9h11v12H9zM5 16H3V3h12v2',
   reset: 'M3 10a9 9 0 1 1 2 8M3 4v7h7',
+  edit: 'M14 5l5 5M4 20l5-1 12-12-5-5L4 14z',
   code: 'M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
   close: 'M5 5l14 14M19 5 5 19',
   external: 'M5 19 19 5M7 5h12v12',
@@ -184,7 +186,9 @@ function makeSource(c, values, snippet = false) {
     source
   )
 }
-function Playground({ c, copy, accent, color, colors, notify }) {
+function Playground({ c, copy, accent, color, colors, notify, still }) {
+  const [editing, edit] = useState(false)
+  const draft = useRef(null)
   const schema = overlays[c.id] || c.controls
   const defaults = Object.fromEntries(
     Object.entries(schema).map(([key, item]) => [key, Array.isArray(item) ? item[0] : item]),
@@ -264,9 +268,13 @@ function Playground({ c, copy, accent, color, colors, notify }) {
       <div className="dx-bar">
         <span>
           <i />
-          实时预览
+          {editing ? '在线编辑' : '实时预览'}
         </span>
         <div className="dx-tools">
+          <button className="dx-edit-action" aria-pressed={editing} onClick={() => edit(!editing)}>
+            <Svg n={editing ? 'controls' : 'edit'} />
+            {editing ? '返回调参' : '编辑代码'}
+          </button>
           <div className="dx-swatches">
             {colors.map((v, i) => (
               <button
@@ -279,15 +287,18 @@ function Playground({ c, copy, accent, color, colors, notify }) {
             ))}
           </div>
           <Tool n="grid" click={() => toggle(!grid)} title="点阵背景" active={grid} />
-          <Tool
-            n="reset"
-            title="重置示例"
-            click={() => {
-              set(defaults)
-              reset(serial + 1)
-              notify('示例已重置')
-            }}
-          />
+          {!editing && (
+            <Tool
+              n="reset"
+              title="重置示例"
+              click={() => {
+                draft.current = null
+                set(defaults)
+                reset(serial + 1)
+                notify('示例已重置')
+              }}
+            />
+          )}
           <Tool
             n={full ? 'close' : 'max'}
             title={full ? '退出放大' : '放大预览'}
@@ -295,49 +306,61 @@ function Playground({ c, copy, accent, color, colors, notify }) {
           />
         </div>
       </div>
-      <div className="dx-lab">
-        <div data-demo={c.id} className={'dx-viewport' + (grid ? ' dx-dots' : '')}>
-          <div
-            onClick={(e) => {
-              if (c.id === 'button' && e.target.closest('button')) notify('已保存示例行程')
-            }}
-            key={remount}
-            className={'dx-render ' + (c.group === '表单' ? 'nv-example' : '')}
-          >
-            {overlays[c.id] ? <Layer {...{ c, values }} /> : live ? <c.Live {...values} /> : <c.Demo />}
+      {editing ? (
+        <LiveEditor {...{ c, source, copy, grid, accent, still, draft }} />
+      ) : (
+        <>
+          <div className="dx-lab">
+            <div data-demo={c.id} className={'dx-viewport' + (grid ? ' dx-dots' : '')}>
+              <div
+                onClick={(e) => {
+                  if (c.id === 'button' && e.target.closest('button')) notify('已保存示例行程')
+                }}
+                key={remount}
+                className={'dx-render ' + (c.group === '表单' ? 'nv-example' : '')}
+              >
+                {overlays[c.id] ? (
+                  <Layer {...{ c, values }} />
+                ) : live ? (
+                  <c.Live {...values} />
+                ) : (
+                  <c.Demo />
+                )}
+              </div>
+            </div>
+            {Object.keys(schema).length > 0 && (
+              <aside className="dx-props">
+                <strong>
+                  <Svg n="controls" />
+                  组件参数
+                </strong>
+                {Object.entries(schema).map(([k, v]) => panel(k, v))}
+              </aside>
+            )}
           </div>
-        </div>
-        {Object.keys(schema).length > 0 && (
-          <aside className="dx-props">
-            <strong>
-              <Svg n="controls" />
-              组件参数
-            </strong>
-            {Object.entries(schema).map(([k, v]) => panel(k, v))}
-          </aside>
-        )}
-      </div>
-      <div className="dx-bottom">
-        <button onClick={() => code(!open)} aria-expanded={open}>
-          <Svg n="code" />
-          {open ? '收起代码' : '展开代码'} <Svg n="down" />
-        </button>
-        {compact && open && (
-          <div className="dx-modes">
-            <button aria-pressed={!complete} onClick={() => showFullCode(false)}>
-              用法
+          <div className="dx-bottom">
+            <button onClick={() => code(!open)} aria-expanded={open}>
+              <Svg n="code" />
+              {open ? '收起代码' : '展开代码'} <Svg n="down" />
             </button>
-            <button aria-pressed={complete} onClick={() => showFullCode(true)}>
-              完整示例
+            {compact && open && (
+              <div className="dx-modes">
+                <button aria-pressed={!complete} onClick={() => showFullCode(false)}>
+                  用法
+                </button>
+                <button aria-pressed={complete} onClick={() => showFullCode(true)}>
+                  完整示例
+                </button>
+              </div>
+            )}
+            <button onClick={() => copy(shown)}>
+              <Svg n="copy" />
+              复制代码
             </button>
           </div>
-        )}
-        <button onClick={() => copy(shown)}>
-          <Svg n="copy" />
-          复制代码
-        </button>
-      </div>
-      {open && <Code key={String(complete)} source={shown} copy={copy} small />}
+          {open && <Code key={String(complete)} source={shown} copy={copy} small />}
+        </>
+      )}
     </div>
   )
 }
@@ -398,7 +421,9 @@ function Api({ c }) {
     </section>
   )
 }
-function Example({ c, copy }) {
+function Example({ c, copy, accent, still }) {
+  const [editing, edit] = useState(false)
+  const draft = useRef(null)
   const [code, show] = useState(false),
     [n, set] = useState(0)
   return (
@@ -406,17 +431,38 @@ function Example({ c, copy }) {
       <div className="dx-section-heading">
         <h2>场景示例</h2>
         <div className="dx-tools">
-          <Tool n="reset" click={() => set(n + 1)} title="重置场景" />
-          <Tool n="code" title="场景代码" active={code} click={() => show(!code)} />
+          <button className="dx-edit-action" aria-pressed={editing} onClick={() => edit(!editing)}>
+            <Svg n={editing ? 'eye' : 'edit'} />
+            {editing ? '返回示例' : '编辑场景'}
+          </button>
+          {!editing && (
+            <>
+              <Tool
+                n="reset"
+                click={() => {
+                  draft.current = null
+                  set(n + 1)
+                }}
+                title="重置场景"
+              />
+              <Tool n="code" title="场景代码" active={code} click={() => show(!code)} />
+            </>
+          )}
         </div>
       </div>
       <div className="dx-scene">
-        <div data-demo={c.id} className="nv-demo">
-          <div className="nv-inner" key={n}>
-            <c.Demo />
-          </div>
-        </div>
-        {code && <Code source={c.source} copy={copy} />}
+        {editing ? (
+          <LiveEditor {...{ c, copy, accent, still, draft }} source={c.source} scene />
+        ) : (
+          <>
+            <div data-demo={c.id} className="nv-demo">
+              <div className="nv-inner" key={n}>
+                <c.Demo />
+              </div>
+            </div>
+            {code && <Code source={c.source} copy={copy} />}
+          </>
+        )}
       </div>
     </section>
   )
@@ -657,9 +703,9 @@ export default function Docs({
             <Stamp accent={accent} index={index} />
           </div>
           <section className="dx-section" id="play">
-            <Playground {...{ c, copy, accent, color, colors, notify }} />
+            <Playground {...{ c, copy, accent, color, colors, notify, still }} />
           </section>
-          {hasExample && <Example {...{ c, copy }} />}
+          {hasExample && <Example {...{ c, copy, accent, still }} />}
           <Api c={c} />
           <section className="dx-section dx-usage" id="usage">
             <h2>使用建议</h2>
@@ -711,7 +757,7 @@ export default function Docs({
             </button>
             <a target="_blank" rel="noreferrer" href={'/react-ui-library/editor/' + c.id + '/'}>
               <Svg n="external" />
-              编辑示例
+              dumi 编辑器
             </a>
           </div>
         </aside>
