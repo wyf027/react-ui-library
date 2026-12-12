@@ -10,12 +10,20 @@
   "scripts": {
     "dev:docs": "npm run dev --workspace @wuyangfan/nova-ui-docs",
     "build:ui": "npm run build --workspace @wuyangfan/nova-ui",
-    "build:docs": "npm run build --workspace @wuyangfan/nova-ui-docs",
+    "build:docs": "npm run build --workspace @wuyangfan/nova-ui-docs && npm run build:studio",
     "typecheck:ui": "npm run typecheck --workspace @wuyangfan/nova-ui",
     "lint:ui": "npm run lint --workspace @wuyangfan/nova-ui",
     "test:ui": "npm run test --workspace @wuyangfan/nova-ui",
     "test:coverage:ui": "npm run test:coverage --workspace @wuyangfan/nova-ui",
     "new:component": "npm run new:component --workspace @wuyangfan/nova-ui --",
-    "build": "npm run build:ui && npm run build:docs"
+    "build": "npm run build:ui && npm run build:docs",
+    "build:studio": "node studio/build.cjs && node studio/check.cjs",
+    "preview:docs": "node studio/serve.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.4",
+    "postcss": "8.5.14",
+    "prismjs": "1.30.0",
+    "tailwindcss": "3.4.19"
   }
 }

@@ -115,7 +115,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover
       {open ? (
         <div
           id={popoverId}
-          role="dialog"
+          role="dialog" data-bubble=""
           aria-label={ariaLabel ?? 'Popover content'}
           className="absolute left-0 top-full z-40 mt-2 min-w-48 rounded-lg border border-slate-200 bg-white p-3 text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900"
         >

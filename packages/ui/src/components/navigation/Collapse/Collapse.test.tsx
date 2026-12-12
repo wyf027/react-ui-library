@@ -24,6 +24,33 @@ describe('Collapse', () => {
     expect(usageTrigger).toHaveAttribute('aria-expanded', 'false')
   })
 
+  it('hides collapsed controls without CSS and removes them from the tab order', async () => {
+    const user = userEvent.setup()
+    render(
+      <Collapse
+        items={[
+          { key: 'edit', title: 'Edit', content: <input aria-label="Title" /> },
+          { key: 'next', title: 'Next', content: 'Next step' },
+        ]}
+      />,
+    )
+    const trigger = screen.getByRole('button', { name: 'Edit' })
+    const input = screen.getByLabelText('Title')
+    expect(input).not.toBeVisible()
+    expect(input.closest('[inert]')).toHaveAttribute('hidden')
+
+    await user.click(trigger)
+    expect(input).toBeVisible()
+    expect(input.closest('[inert]')).toBeNull()
+    await user.tab()
+    expect(input).toHaveFocus()
+
+    await user.click(trigger)
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus()
+  })
+
   it('toggles panels and reports active keys', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()

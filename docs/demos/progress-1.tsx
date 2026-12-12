@@ -1,12 +1,19 @@
 import React from 'react'
-import { Progress } from '@wuyangfan/nova-ui'
+import { Progress, Button } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Example() {
+  const [n, set] = React.useState(55)
   return (
-    <div className='flex flex-col gap-3'>
-      <Progress percent={30} />
-      <Progress percent={70} status='success' format={(value) => value === 100 ? '完成' : value + '%'} />
-      <Progress percent={50} status='exception' format={(value) => value + ' tasks'} aria-valuetext='50 tasks completed' />
+    <div className="nv-block">
+      <span>导出旅行相册</span>
+      <Progress percent={n} status={n === 100 ? 'success' : 'normal'} />
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() => set(n === 100 ? 0 : Math.min(100, n + 15))}
+      >
+        {n === 100 ? '重新导出' : '推进 15%'}
+      </Button>
     </div>
   )
 }

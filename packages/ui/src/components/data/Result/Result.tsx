@@ -14,10 +14,10 @@ export const Result = forwardRef<HTMLDivElement, ResultProps>(function Result(
   ref,
 ) {
   const icon = {
-    success: '✅',
-    error: '❌',
-    warning: '⚠️',
-    info: 'ℹ️',
+    success: '✓',
+    error: '×',
+    warning: '!',
+    info: 'i',
   }[status]
 
   return (
@@ -29,7 +29,13 @@ export const Result = forwardRef<HTMLDivElement, ResultProps>(function Result(
       )}
       {...props}
     >
-      <div className="mb-2 text-4xl" aria-hidden={iconAriaHidden}>
+      <div
+        className="nv-status"
+        data-state={status}
+        aria-hidden={iconAriaHidden}
+        role={iconAriaHidden ? undefined : 'img'}
+        aria-label={iconAriaHidden ? undefined : status}
+      >
         {icon}
       </div>
       {title ? (

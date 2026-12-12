@@ -1,20 +1,32 @@
 import React from 'react'
-import { Table } from '@wuyangfan/nova-ui'
+import { Table, Tag } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Example() {
   return (
     <Table
+      title="航班动态"
+      searchable
+      emptyText="没有匹配的航班"
+      rowKey="id"
       columns={[
-        { key: 'name', title: '姓名', sorter: (a, b) => String(a.name).localeCompare(String(b.name)) },
-        { key: 'role', title: '角色', filters: [{ text: 'Admin', value: 'Admin' }, { text: 'Editor', value: 'Editor' }] },
+        {
+          key: 'id',
+          title: '航班',
+          sorter: (a, b) => String(a.id).localeCompare(String(b.id)),
+        },
+        { key: 'city', title: '目的地' },
+        {
+          key: 'status',
+          title: '状态',
+          filters: ['准点', '延误'].map((value) => ({ text: value, value })),
+          render: (v) => <Tag color={v === '准点' ? 'success' : 'warning'}>{String(v)}</Tag>,
+        },
       ]}
       dataSource={[
-        { name: 'Alice', role: 'Admin' },
-        { name: 'Bob', role: 'Editor' },
+        { id: 'NV 074', city: '东京', status: '准点' },
+        { id: 'NV 026', city: '大阪', status: '延误' },
+        { id: 'NV 128', city: '札幌', status: '准点' },
       ]}
-      title='用户表'
-      searchable
-      rowKey='name'
     />
   )
 }

@@ -55,7 +55,7 @@ export const AutoComplete = forwardRef<HTMLInputElement, AutoCompleteProps>(func
     onChange?.(v)
   }
 
-  const isListOpen = open && filtered.length > 0
+  const isListOpen = open && !props.disabled && !props.readOnly && filtered.length > 0
   const activeOption = isListOpen && activeIndex >= 0 ? filtered[activeIndex] : undefined
 
   const getOptionId = (index: number) => `${generatedId}-option-${index}`
@@ -89,7 +89,13 @@ export const AutoComplete = forwardRef<HTMLInputElement, AutoCompleteProps>(func
   }, [filtered.length, isListOpen])
 
   return (
-    <div ref={wrapperRef} className={cn('relative inline-block w-full', className)}>
+    <div
+      ref={wrapperRef}
+      className={cn('relative inline-block w-full', className)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+    >
       <div className="relative">
         <input
           ref={ref}
@@ -111,7 +117,7 @@ export const AutoComplete = forwardRef<HTMLInputElement, AutoCompleteProps>(func
           }}
           onKeyDown={(event) => {
             onKeyDown?.(event)
-            if (event.defaultPrevented) return
+            if (event.defaultPrevented || props.readOnly || event.nativeEvent.isComposing) return
 
             if (event.key === 'ArrowDown') {
               event.preventDefault()
@@ -151,6 +157,7 @@ export const AutoComplete = forwardRef<HTMLInputElement, AutoCompleteProps>(func
           <button
             type="button"
             aria-label="Clear input"
+            disabled={props.disabled || props.readOnly}
             className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => {
@@ -180,7 +187,8 @@ export const AutoComplete = forwardRef<HTMLInputElement, AutoCompleteProps>(func
                 index === activeIndex && 'bg-brand-50 dark:bg-brand-900/20',
               )}
               onMouseEnter={() => setActiveIndex(index)}
-              onMouseDown={() => {
+              onMouseDown={(event) => {
+                event.preventDefault()
                 selectOption(opt)
               }}
             >

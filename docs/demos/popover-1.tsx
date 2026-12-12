@@ -1,8 +1,19 @@
 import React from 'react'
-import { Button, Popover } from '@wuyangfan/nova-ui'
+import { Popover } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
   return (
-    <Popover trigger={<Button variant='outline'>点击弹出</Button>} content='气泡卡片内容' />
+    <div className="sun-stage">
+      <Popover
+        trigger={<span className="sun-chip">行李额度　＋</span>}
+        content={
+          <div>
+            <b>经济舱</b>
+            <p>随身携带 7 kg</p>
+            <p>免费托运 20 kg</p>
+          </div>
+        }
+      />
+    </div>
   )
 }

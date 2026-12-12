@@ -22,12 +22,6 @@ jobs:
           registry-url: https://registry.npmjs.org
           cache: npm
 
-      - name: Ensure npm token exists
-        if: ${{ secrets.NPM_TOKEN == '' }}
-        run: |
-          echo "NPM_TOKEN secret is missing."
-          exit 1
-
       - name: Install Dependencies
         run: npm ci
 
@@ -47,7 +41,9 @@ jobs:
         id: check
         shell: bash
         run: |
-          if npm view "${{ steps.pkg.outputs.name }}@${{ steps.pkg.outputs.version }}" version > /dev/null 2>&1; then
+          # A registry error must not be mistaken for a new release.
+          versions=$(npm view "${{ steps.pkg.outputs.name }}" versions --json)
+          if jq -e --arg version "${{ steps.pkg.outputs.version }}" 'index($version) != null' <<< "$versions" >/dev/null; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
             echo "Version already exists, skip publish."
           else
@@ -56,6 +52,11 @@ jobs:
 
       - name: Publish Package
         if: steps.check.outputs.exists == 'false'
-        run: npm publish --access public --workspace @wuyangfan/nova-ui
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "NPM_TOKEN secret is missing."
+            exit 1
+          fi
+          npm publish --access public --workspace @wuyangfan/nova-ui
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

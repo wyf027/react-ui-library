@@ -1,19 +1,24 @@
 import React from 'react'
 import { Container } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [n, setN] = React.useState(20)
   return (
-    <Container>
-      <div
-        style={{
-          background: 'var(--nova-color-bg)',
-          padding: '16px',
-          borderRadius: '8px',
-          border: '1px solid var(--nova-color-border)',
-        }}
-      >
-        默认容器（居中、有最大宽度）
-      </div>
-    </Container>
+    <div className="sun-stack">
+      <label className="sun-control">
+        内边距
+        <input
+          type="range"
+          min="0"
+          max="48"
+          value={n}
+          onChange={(e) => setN(+e.target.value)}
+        />
+        <output>{n}</output>
+      </label>
+      <Container padding="none" className="sun-pad" style={{ padding: n }}>
+        <div className="sun-tile">东京 · 城市漫游</div>
+      </Container>
+    </div>
   )
 }

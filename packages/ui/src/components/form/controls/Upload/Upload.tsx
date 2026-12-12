@@ -29,25 +29,42 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
   },
   ref,
 ) {
-  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(event.target.files ?? []).map((file) => ({
-      uid: `${file.name}-${file.lastModified}`,
-      name: file.name,
-      size: file.size,
-    }))
+  const receive = (list: FileList | null) => {
+    const files = Array.from(list ?? [])
+      .slice(0, multiple ? undefined : 1)
+      .map((file) => ({
+        uid: `${file.name}-${file.lastModified}`,
+        name: file.name,
+        size: file.size,
+      }))
     onChange?.(files)
   }
 
   return (
     <div ref={ref} className={cn('space-y-2', className)} {...props}>
-      <label className="block">
+      <label
+        className="block nv-drop"
+        onDragOver={(e) => {
+          e.preventDefault()
+          if (!disabled) e.currentTarget.dataset.drag = 'true'
+        }}
+        onDragLeave={(e) => delete e.currentTarget.dataset.drag}
+        onDrop={(e) => {
+          e.preventDefault()
+          delete e.currentTarget.dataset.drag
+          if (!disabled) receive(e.dataTransfer.files)
+        }}
+      >
         <input
           type="file"
           className="peer sr-only"
           accept={accept}
           multiple={multiple}
           disabled={disabled}
-          onChange={handleChange}
+          onChange={(event: ChangeEvent<HTMLInputElement>) => {
+            receive(event.target.files)
+            event.target.value = ''
+          }}
         />
         <span
           className={cn(

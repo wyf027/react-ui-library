@@ -28,12 +28,12 @@ export const lightTheme: NovaThemeConfig = {
       lg: '1rem',
     },
     color: {
-      brand: '#2459ff',
-      text: '#0f172a',
-      textSecondary: '#475569',
-      border: '#dbe4ff',
-      bg: '#f8fbff',
-      bgElevated: '#ffffff',
+      brand: '#cf3d19',
+      text: '#20211e',
+      textSecondary: '#696963',
+      border: '#dfddd4',
+      bg: '#f9f7f1',
+      bgElevated: '#fffefa',
     },
   },
 }
@@ -47,7 +47,7 @@ export const darkTheme: NovaThemeConfig = {
       lg: '1rem',
     },
     color: {
-      brand: '#7ca0ff',
+      brand: '#ff906d',
       text: '#f1f5f9',
       textSecondary: '#cbd5e1',
       border: '#334155',

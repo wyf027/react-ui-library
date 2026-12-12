@@ -16,14 +16,7 @@ export interface TransferProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
 }
 
 export const Transfer = forwardRef<HTMLDivElement, TransferProps>(function Transfer(
-  {
-    className,
-    dataSource,
-    targetKeys,
-    defaultTargetKeys = [],
-    onChange,
-    ...props
-  },
+  { className, dataSource, targetKeys, defaultTargetKeys = [], onChange, ...props },
   ref,
 ) {
   const [currentTargetKeys, setCurrentTargetKeys] = useControllableState<string[]>({
@@ -51,9 +44,13 @@ export const Transfer = forwardRef<HTMLDivElement, TransferProps>(function Trans
   }
 
   return (
-    <div ref={ref} className={cn('grid grid-cols-[1fr_auto_1fr] items-center gap-3', className)} {...props}>
+    <div
+      ref={ref}
+      className={cn('grid grid-cols-[1fr_auto_1fr] items-center gap-3', className)}
+      {...props}
+    >
       <div className="rounded-lg border border-slate-200 bg-white p-2 dark:border-slate-700 dark:bg-slate-900">
-        <p className="mb-2 text-xs font-medium text-slate-500">Source</p>
+        <p className="mb-2 text-xs font-medium text-slate-500">可添加 · {sourceItems.length}</p>
         <ul className="max-h-48 space-y-1 overflow-auto">
           {sourceItems.map((item) => (
             <li key={item.key}>
@@ -73,7 +70,7 @@ export const Transfer = forwardRef<HTMLDivElement, TransferProps>(function Trans
       <div className="text-slate-400">⇄</div>
 
       <div className="rounded-lg border border-slate-200 bg-white p-2 dark:border-slate-700 dark:bg-slate-900">
-        <p className="mb-2 text-xs font-medium text-slate-500">Target</p>
+        <p className="mb-2 text-xs font-medium text-slate-500">已选择 · {targetItems.length}</p>
         <ul className="max-h-48 space-y-1 overflow-auto">
           {targetItems.map((item) => (
             <li key={item.key}>

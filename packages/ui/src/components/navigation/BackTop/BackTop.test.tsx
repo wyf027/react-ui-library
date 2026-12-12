@@ -31,6 +31,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
 })
 
 describe('BackTop', () => {
@@ -53,6 +54,16 @@ describe('BackTop', () => {
 
     expect(onClick).toHaveBeenCalledTimes(1)
     expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' })
+  })
+
+  it('scrolls instantly when the user prefers reduced motion', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+    }))
+    render(<BackTop visibilityHeight={0} />)
+    setScrollY(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Back to top' }))
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' })
   })
 
   it('uses a custom scroll target for visibility and scrolling', () => {

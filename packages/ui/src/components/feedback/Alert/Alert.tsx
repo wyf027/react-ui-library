@@ -49,7 +49,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   return (
     <div
       ref={ref}
-      role="alert"
+      role="alert" data-note={type}
       className={cn(
         'flex items-start gap-3 p-4 text-sm',
         banner ? 'border-b' : 'rounded-lg border',
@@ -59,7 +59,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
       {...props}
     >
       {showIcon ? (
-        <span className="mt-0.5 shrink-0" aria-hidden={icon ? undefined : true}>
+        <span className="sun-symbol shrink-0" aria-hidden={icon ? undefined : true}>
           {icon ?? typeIconMap[type]}
         </span>
       ) : null}

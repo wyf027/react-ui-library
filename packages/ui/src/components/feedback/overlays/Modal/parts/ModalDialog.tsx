@@ -4,6 +4,7 @@ import { DialogHeader } from '../../../../_internal/DialogHeader'
 import { cn } from '../../../../../utils/cn'
 
 export interface ModalDialogProps {
+  open: boolean
   panelRef: RefObject<HTMLDivElement>
   closeButtonRef: RefObject<HTMLButtonElement>
   title?: string
@@ -14,6 +15,7 @@ export interface ModalDialogProps {
 }
 
 export function ModalDialog({
+  open,
   panelRef,
   closeButtonRef,
   title,
@@ -34,8 +36,11 @@ export function ModalDialog({
 
   return (
     <div
+      data-veil="modal"
+      data-out={!open}
+      {...(!open ? { inert: '' } : {})}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      aria-hidden={false}
+      aria-hidden={!open}
     >
       <div
         ref={panelRef}

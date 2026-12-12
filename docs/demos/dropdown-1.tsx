@@ -1,15 +1,16 @@
 import React from 'react'
-import { Button, Dropdown } from '@wuyangfan/nova-ui'
+import { Dropdown } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Example() {
+  const [city, set] = React.useState('东京羽田')
   return (
     <Dropdown
-      trigger={<Button variant='outline'>下拉菜单</Button>}
-      options={[
-        { key: 'profile', label: '个人信息' },
-        { key: 'settings', label: '设置' },
-        { key: 'logout', label: '退出' },
-      ]}
+      trigger={<span>{city}　⌄</span>}
+      onChange={set}
+      options={['东京羽田', '大阪关西', '札幌新千岁'].map((key) => ({
+        key,
+        label: key + (key === city ? ' ✓' : ''),
+      }))}
     />
   )
 }

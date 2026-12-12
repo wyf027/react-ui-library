@@ -108,14 +108,14 @@ export const Popconfirm = forwardRef<HTMLDivElement, PopconfirmProps>(function P
         <div
           ref={ref}
           id={popupId}
-          role="dialog"
+          role="dialog" data-bubble=""
           aria-labelledby={titleId}
           aria-describedby={description ? descriptionId : undefined}
           className="absolute bottom-full left-1/2 z-50 mb-2 w-56 -translate-x-1/2 rounded-lg border border-slate-200 bg-white p-4 shadow-lg dark:border-slate-700 dark:bg-slate-800"
         >
           <div className="mb-1 flex items-start gap-2">
             <span className="mt-0.5 text-amber-500" aria-hidden="true">
-              ⚠️
+              !
             </span>
             <div>
               <div id={titleId} className="text-sm font-medium text-slate-900 dark:text-slate-100">

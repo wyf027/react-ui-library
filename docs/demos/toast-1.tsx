@@ -1,11 +1,23 @@
 import React from 'react'
-import { Toast } from '@wuyangfan/nova-ui'
+import { Toast, Button, Space } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [n, show] = React.useState(0)
   return (
-    <div className='flex flex-col gap-3'>
-      <Toast open status='success' duration={0} className='static'>操作成功</Toast>
-      <Toast open status='error' duration={0} className='static'>操作失败</Toast>
-    </div>
+    <Space>
+      <Button onClick={() => show(1)}>保存草稿</Button>
+      <Button color="neutral" onClick={() => show(2)}>
+        模拟失败
+      </Button>
+      <Toast
+        key={n}
+        open={!!n}
+        status={n === 1 ? 'success' : 'error'}
+        duration={2200}
+        onClose={() => show(0)}
+      >
+        {n === 1 ? '✓　已保存到我的行程' : '×　网络异常，请稍后重试'}
+      </Toast>
+    </Space>
   )
 }

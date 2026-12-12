@@ -6,17 +6,17 @@
   --nova-radius-sm: 0.5rem;
   --nova-radius-md: 0.75rem;
   --nova-radius-lg: 1rem;
-  --nova-color-brand: #2459ff;
-  --nova-color-text: #0f172a;
-  --nova-color-muted: #64748b;
-  --nova-color-border: #dbe4ff;
-  --nova-color-bg: #f8fbff;
-  --nova-color-elevated: #ffffff;
+  --nova-color-brand: #cf3d19;
+  --nova-color-text: #20211e;
+  --nova-color-muted: #696963;
+  --nova-color-border: #dfddd4;
+  --nova-color-bg: #f9f7f1;
+  --nova-color-elevated: #fffefa;
 }
 
 .dark,
 [data-theme='dark'] {
-  --nova-color-brand: #7ca0ff;
+  --nova-color-brand: #ff906d;
   --nova-color-text: #f1f5f9;
   --nova-color-muted: #cbd5e1;
   --nova-color-border: #334155;
@@ -36,4 +36,158 @@
 .nova-scrollbar::-webkit-scrollbar-thumb {
   background-color: #94a3b8;
   border-radius: 999px;
+}
+
+/* Interaction styles shared by the package and docs. */
+[data-nova-button] {
+  font-weight: 600;
+  transition:
+    transform 0.18s,
+    background-color 0.15s,
+    box-shadow 0.18s;
+}
+[data-nova-button]:not(:disabled):not([aria-disabled='true']):hover {
+  transform: translateY(-1px);
+}
+[data-nova-button][data-variant='solid']:not(:disabled):hover {
+  box-shadow: 0 4px 10px #3d291620;
+}
+[data-nova-button]:not(:disabled):active {
+  transform: translateY(1px) scale(0.98);
+}
+.sun-symbol {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: var(--note);
+  width: 20px;
+  height: 20px;
+  font: 700 13px/1 system-ui;
+}
+[data-veil] {
+  position: fixed;
+  inset: 0;
+  z-index: 2000 !important;
+  background: rgba(27, 22, 17, 0.38) !important;
+  backdrop-filter: blur(5px);
+  animation: sun-appear 0.18s ease-out;
+}
+[data-veil] > [role='dialog'] {
+  background: var(--nova-color-elevated);
+  color: var(--nova-color-text);
+  max-height: 96dvh;
+  overflow: auto;
+  box-shadow: 0 22px 80px #23191226;
+  animation: sun-slide 0.28s cubic-bezier(0.2, 0.76, 0.22, 1);
+}
+[data-veil='modal'] > [role='dialog'] {
+  border-radius: 22px;
+}
+[data-veil='right'] > aside {
+  --x: 100%;
+  border-radius: 20px 0 0 20px;
+  max-width: 96vw;
+}
+[data-veil='left'] > aside {
+  --x: -100%;
+  border-radius: 0 20px 20px 0;
+  max-width: 96vw;
+}
+[data-veil='bottom'] > aside {
+  --y: 100%;
+}
+[data-veil='top'] > aside {
+  --y: -100%;
+}
+@keyframes sun-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sun-slide {
+  from {
+    opacity: 0;
+    transform: translate(var(--x, 0), var(--y, 14px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+.nv-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.22s cubic-bezier(0.2, 0, 0.2, 1),
+    opacity 0.17s;
+}
+.nv-fold > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.nv-fold[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+[data-veil][data-out='true'] {
+  animation: sun-appear 0.16s ease-in reverse both;
+  pointer-events: none;
+}
+[data-veil][data-out='true'] > [role='dialog'] {
+  animation: sun-slide 0.16s ease-in reverse both;
+}
+@keyframes nv-stamp {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.nv-status {
+  font-weight: 700;
+  width: 52px;
+  height: 52px;
+  font-size: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  background: color-mix(in srgb, var(--nova-color-brand) 9%, transparent);
+  color: var(--nova-color-brand);
+  animation: nv-stamp 0.2s ease-out;
+}
+.nv-status[data-state='success'] {
+  background: #def0e8;
+  color: #116049;
+}
+
+[data-note] {
+  --note: #3e6988;
+}
+[data-note='success'] {
+  --note: #21816a;
+}
+[data-note='warning'] {
+  --note: #b46913;
+}
+[data-note='error'] {
+  --note: #bc353b;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-veil],
+  [data-veil] > [role='dialog'],
+  .nv-status,
+  .nv-fold,
+  [data-nova-button] {
+    animation: none !important;
+    transition: none !important;
+  }
 }

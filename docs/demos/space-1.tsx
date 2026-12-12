@@ -1,18 +1,28 @@
 import React from 'react'
-import { Button, Space, Tag } from '@wuyangfan/nova-ui'
+import { Space } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [n, setN] = React.useState(14)
   return (
-    <Space direction='vertical' size={12}>
-      <Space size={8}>
-        <Button>按钮 1</Button>
-        <Button variant='outline'>按钮 2</Button>
-        <Button variant='ghost'>按钮 3</Button>
+    <div className="sun-stack">
+      <label className="sun-control">
+        元素间距
+        <input
+          type="range"
+          min="0"
+          max="40"
+          value={n}
+          onChange={(e) => setN(+e.target.value)}
+        />
+        <output>{n}</output>
+      </label>
+      <Space size={n}>
+        {['东京', '京都', '奈良'].map((x) => (
+          <span key={x} className="sun-chip">
+            {x}
+          </span>
+        ))}
       </Space>
-      <Space direction='vertical' size={8}>
-        <Tag color='success'>标签 A</Tag>
-        <Tag color='warning'>标签 B</Tag>
-      </Space>
-    </Space>
+    </div>
   )
 }

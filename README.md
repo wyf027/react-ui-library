@@ -3,7 +3,8 @@
 企业级 React 组件库工程，包含：
 
 1. `packages/ui`：可发布的组件库包 `@wuyangfan/nova-ui`
-2. `docs`：基于 dumi 的文档站与在线示例
+2. `docs` 提供 dumi 指南、API 表格与可编辑示例。
+3. `studio` 提供日出旅票首页、组件展厅和交互文档，直接使用工作区中的组件源码。
 
 ## 技术栈
 
@@ -27,6 +28,18 @@ npm run build:ui
 npm run build:docs
 npm run build
 ```
+
+### 预览生产版文档
+
+在仓库根目录运行以下命令，再打开 [本地站点](http://127.0.0.1:8137/react-ui-library/)。
+
+```bash
+npm ci
+npm run build:docs
+npm run preview:docs
+```
+
+`npm run dev:docs` 启动 dumi 编辑环境。`npm run build:docs` 先输出 dumi 的指南与编辑器，再生成首页、组件概览和组件详情。仅修改展厅或参数配置时，可以运行 `npm run build:studio` 增量重建交互页面。侧栏清单来自 `docs/.dumirc.ts`，交互示例来自 `docs/demos`，参数模板和 API 补充信息位于 `studio/*-docs.cjs`。生成文件由构建流程管理。
 
 ## 发布 npm
 

@@ -134,6 +134,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         })}
       </div>
       <div
+        key={activePanelId}
         id={activePanelId}
         role="tabpanel"
         tabIndex={0}

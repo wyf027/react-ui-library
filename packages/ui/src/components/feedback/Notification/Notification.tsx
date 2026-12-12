@@ -58,7 +58,7 @@ export const Notification = forwardRef<HTMLDivElement, NotificationProps>(functi
   return (
     <div
       ref={ref}
-      role={notificationRole}
+      role={notificationRole} data-note={type} data-notice=""
       aria-live={notificationAriaLive}
       className={cn(
         'rounded-lg border p-4 shadow-sm',

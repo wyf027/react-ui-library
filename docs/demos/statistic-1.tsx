@@ -1,11 +1,19 @@
 import React from 'react'
-import { Space, Statistic } from '@wuyangfan/nova-ui'
+import { Statistic, Button } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Example() {
+  const [jpy, set] = React.useState(false)
   return (
-    <Space size={24}>
-      <Statistic title='月收入' value={128900} prefix='¥' />
-      <Statistic title='用户数' value={1024} suffix='人' />
-    </Space>
+    <div className="nv-stack">
+      <Statistic
+        title="行程预算"
+        value={jpy ? '72,000' : '3,600'}
+        prefix="¥"
+        suffix={jpy ? 'JPY' : 'CNY'}
+      />
+      <Button variant="ghost" size="sm" onClick={() => set(!jpy)}>
+        切换币种 ⇄
+      </Button>
+    </div>
   )
 }

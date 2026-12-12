@@ -1,12 +1,18 @@
 import React from 'react'
-import { Skeleton, Space } from '@wuyangfan/nova-ui'
+import { Skeleton, Button } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [open, set] = React.useState(true)
   return (
-    <Space direction='vertical' size={12}>
-      <Skeleton />
-      <Skeleton avatar />
-      <Skeleton title paragraph={{ rows: 2 }} />
-    </Space>
+    <div className="sun-stack">
+      {open ? (
+        <Skeleton avatar active title paragraph={{ rows: 2 }} />
+      ) : (
+        <div className="sun-tile">上海 → 东京</div>
+      )}
+      <Button variant="outline" onClick={() => set(!open)}>
+        {open ? '完成加载' : '重新加载'}
+      </Button>
+    </div>
   )
 }

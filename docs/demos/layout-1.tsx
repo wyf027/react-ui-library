@@ -1,26 +1,36 @@
 import React from 'react'
-import { Layout, LayoutContent, LayoutHeader, LayoutSider } from '@wuyangfan/nova-ui'
+import {
+  Layout,
+  LayoutHeader,
+  LayoutSider,
+  LayoutContent,
+} from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [on, set] = React.useState(false),
+    [page, jump] = React.useState(0)
   return (
-    <Layout className='min-h-0 h-80'>
+    <Layout className="sun-shell">
       <LayoutHeader>
-        <span className='text-sm font-medium text-slate-800 dark:text-slate-100'>顶栏</span>
+        <b>Nova Air</b>　/　工作台
       </LayoutHeader>
-      <Layout direction='horizontal'>
-        <LayoutSider width={200} collapsible defaultCollapsed={false}>
-          <div className='text-xs text-slate-600 dark:text-slate-300'>侧栏菜单占位</div>
+      <Layout direction="horizontal">
+        <LayoutSider
+          width={112}
+          collapsedWidth={58}
+          collapsible
+          collapsed={on}
+          onCollapse={set}
+        >
+          {['机票', '酒店', '路线'].map((x, i) => (
+            <button key={x} aria-pressed={i === page} onClick={() => jump(i)}>
+              {on ? i + 1 : x}
+            </button>
+          ))}
         </LayoutSider>
-        <LayoutContent>
-          <div
-            style={{
-              background: 'var(--nova-color-bg)',
-              padding: '12px',
-              borderRadius: '8px',
-              border: '1px solid var(--nova-color-border)',
-            }}
-          >
-            主内容区（默认渲染为 main）
+        <LayoutContent component="section">
+          <div className="sun-tile">
+            {['上海 → 东京', '浅草 · 两晚', '东京 → 箱根'][page]}
           </div>
         </LayoutContent>
       </Layout>

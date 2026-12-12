@@ -54,6 +54,7 @@ export const Cascader = forwardRef<HTMLDivElement, CascaderProps>(function Casca
     <div ref={ref} className={cn('flex gap-2', className)} {...props}>
       {levelOptions.map((opts, levelIndex) => (
         <select
+          aria-label={`第 ${levelIndex + 1} 级`}
           key={`lv-${levelIndex}`}
           value={paths[levelIndex] ?? ''}
           onChange={(event) => {

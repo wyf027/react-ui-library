@@ -1,19 +1,18 @@
 import React from 'react'
-import { AutoComplete, Space } from '@wuyangfan/nova-ui'
+import { AutoComplete } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
   return (
-    <Space direction='vertical' size={8}>
+    <div className="nv-example">
+      <b>目的地</b>
       <AutoComplete
-        placeholder='输入搜索'
-        options={[
-          { value: 'React' },
-          { value: 'Vue' },
-          { value: 'Angular' },
-          { value: 'Svelte' },
-        ]}
+        aria-label="目的地"
+        placeholder="输入城市或机场代码"
+        options={['东京羽田 · HND', '东京成田 · NRT', '大阪关西 · KIX', '上海虹桥 · SHA'].map(
+          (value) => ({ value }),
+        )}
         allowClear
       />
-    </Space>
+    </div>
   )
 }

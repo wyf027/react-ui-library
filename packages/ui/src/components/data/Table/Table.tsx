@@ -141,7 +141,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps<Record<string, unkn
                 <input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Search..."
+                  placeholder="搜索…"
                   aria-label={searchAriaLabel}
                   className={tableSearchInput}
                 />
@@ -149,7 +149,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps<Record<string, unkn
               {columnConfigurable ? (
                 <details className="relative">
                   <summary className="cursor-pointer rounded border border-slate-300 px-2 py-1 text-xs dark:border-slate-700">
-                    Columns
+                    列设置
                   </summary>
                   <div className="absolute right-0 z-20 mt-1 min-w-40 rounded border border-slate-200 bg-white p-2 shadow dark:border-slate-700 dark:bg-slate-900">
                     {columns.map((column: TableColumn<Record<string, unknown>>) => {
@@ -241,7 +241,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps<Record<string, unkn
                           }}
                           className={tableFilterSelect}
                         >
-                          <option value="">All</option>
+                          <option value="">全部</option>
                           {column.filters.map((filterItem) => (
                             <option key={filterItem.value} value={filterItem.value}>
                               {filterItem.text}

@@ -1,15 +1,25 @@
 import React from 'react'
-import { Button, Popconfirm } from '@wuyangfan/nova-ui'
+import { Popconfirm, Button } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
+  const [open, set] = React.useState(false)
   return (
-    <Popconfirm
-      title='确认删除？'
-      description='此操作不可撤回'
-      onConfirm={() => alert('已确认')}
-      onCancel={() => alert('已取消')}
-    >
-      <Button color='danger'>删除</Button>
-    </Popconfirm>
+    <div className="sun-stage">
+      {open ? (
+        <Button variant="outline" onClick={() => set(false)}>
+          已移除 · 撤销
+        </Button>
+      ) : (
+        <Popconfirm
+          title="移除这段行程？"
+          description="仅从示例列表中移除"
+          onConfirm={() => set(true)}
+        >
+          <Button color="danger" variant="outline">
+            移除行程
+          </Button>
+        </Popconfirm>
+      )}
+    </div>
   )
 }

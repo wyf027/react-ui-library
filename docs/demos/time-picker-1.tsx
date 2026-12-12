@@ -1,12 +1,17 @@
 import React from 'react'
-import { Space, TimePicker } from '@wuyangfan/nova-ui'
+import { TimePicker } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Demo() {
   return (
-    <Space direction='vertical' size={8}>
-      <TimePicker aria-label='开始时间' placeholder='选择时间' />
-      <TimePicker aria-label='结束时间' defaultValue='14:30' />
-      <TimePicker aria-label='禁用时间' disabled placeholder='禁用状态' />
-    </Space>
+    <div className="nv-example">
+      <div className="nv-row">
+        起飞
+        <TimePicker aria-label="起飞" defaultValue="08:30" />
+      </div>
+      <div className="nv-row">
+        降落
+        <TimePicker aria-label="降落" defaultValue="12:45" />
+      </div>
+    </div>
   )
 }

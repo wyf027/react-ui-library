@@ -1,11 +1,14 @@
 import React from 'react'
 import { Pagination } from '@wuyangfan/nova-ui'
 
-export default () => {
+export default function Example() {
+  const [n, set] = React.useState(2)
   return (
-    <div className='flex flex-col gap-4'>
-      <Pagination total={100} />
-      <Pagination defaultCurrent={3} total={100} />
+    <div className="nv-block">
+      <div aria-live="polite">
+        行程记录 · 第 {(n - 1) * 10 + 1} – {n * 10} 条，共 50 条
+      </div>
+      <Pagination total={50} current={n} onChange={set} />
     </div>
   )
 }

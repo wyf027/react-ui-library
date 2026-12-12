@@ -41,7 +41,7 @@ export const Pagination = forwardRef<HTMLDivElement, PaginationProps>(function P
         aria-label="Previous page"
         className="nova-focus-ring rounded border px-2 py-1 text-sm disabled:opacity-50"
       >
-        Prev
+        ‹
       </button>
       {pages.map((item) => (
         <button
@@ -67,7 +67,7 @@ export const Pagination = forwardRef<HTMLDivElement, PaginationProps>(function P
         aria-label="Next page"
         className="nova-focus-ring rounded border px-2 py-1 text-sm disabled:opacity-50"
       >
-        Next
+        ›
       </button>
     </nav>
   )
