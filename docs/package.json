@@ -13,7 +13,7 @@
     "@wuyangfan/nova-ui": "file:../packages/ui",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "antd": "^5.29.3"
+    "antd": "^6.7.4"
   },
   "devDependencies": {
     "@types/react": "^18.3.23",
